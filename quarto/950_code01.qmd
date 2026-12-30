@@ -1,0 +1,1704 @@
+---
+title: "The role of classical and alternative arm of the renin-angiotensin system in chronic kidney disease combined with heart failure: studies employing Ren-2 transgenic hypertensive rats and transgenic rats with ubiquitous expression of angiotensin-(1-7)-producing fusion protein"
+subtitle: "Statistical report"
+format:
+  html:
+    embed-resources: true
+    keep-md: false
+    toc: true
+    toc-expand: 3
+    toc-depth: 4
+    toc-location: left
+    number-sections: true
+    number-depth: 4
+    code-fold: true
+    code-tools: true
+    code-summary: "Open code"
+    grid:
+      body-width: 1000px
+      sidebar-width: 600px
+      margin-width: 100px
+editor: source
+theme: superhero
+highlight-style: dracula
+fontsize: 12 px
+linkcolor: "#ECD300"
+fontcolor: "#F8F8E3"
+backgroundcolor: "#283B40"
+monobackgroundcolor: "#576271"
+code-block-bg: "#515C6A"
+bibliography: ../references.bib
+---
+
+------------------------------------------------------------------------
+
+```{r, echo=FALSE}
+path <- "~/secured_data/GitRepo/ticf/950_LUCE_RAS_alternative_arm"
+knitr::opts_chunk$set(collapse = TRUE)
+knitr::opts_knit$set(root.dir = path)
+```
+
+```{css}
+/*| echo: false */
+
+div.sourceCode {
+  border: 0px solid #89ACD7;
+  border-radius: 10px;
+}
+
+code.sourceCode {
+  font-size: 0.91em;
+  border: none;
+  padding: 10px;
+}
+
+:not(pre) > code {
+  color: #FFEBAC;
+}
+
+.equation {
+  text-align: center;
+  display: block;
+  margin: auto;
+}
+
+body {
+  text-align: justify;
+}
+
+img {
+  outline: 0px solid #FFEBAC;
+  border-radius: 3px;
+}
+
+#TOC a.nav-link.active {
+  background-color: #379887;
+  color: #FFFFFF !important;
+  border-radius: 2px;
+  width: fit-content;
+  padding-right: 6px;
+}
+
+#TOC a.nav-link:hover {
+  color: #FFEB0E !important;
+   font-size: 1.19em;
+}
+
+#TOC a.nav-link {
+  font-size: 1.16em;
+}
+
+#TOC #toc-title {
+  font-size: 1.16em;
+}
+
+
+/* Default text, objects and packages */
+div.sourceCode,
+pre.sourceCode,
+code.sourceCode,
+code.sourceCode span {
+  color: #FFFFFF  !important;
+}
+
+/* Comments and documentation */
+code.sourceCode span.co {
+  color: #8BF56E !important;
+}
+
+code.sourceCode span.do {
+  color: #FFF6FF !important;
+}
+
+/* Operators, keywords and control flow */
+code.sourceCode span.op,
+code.sourceCode span.kw,
+code.sourceCode span.cf,
+code.sourceCode span.pp {
+  color: #FFE83D !important;
+}
+
+/* Integers and constants */
+code.sourceCode span.dv,
+code.sourceCode span.cn {
+  color: #F8FF8B !important;
+}
+
+/* Decimals */
+code.sourceCode span.fl,
+code.sourceCode span.bn {
+  color: #F8FF8B !important;
+}
+
+
+/* section numbering */
+.header-section-number {
+  color: #C6C490 !important;
+}
+
+/* captions */
+figcaption,
+.figure-caption,
+.table-caption,
+.quarto-float-caption,
+.quarto-figure-caption {
+  color: #FADB89 !important;
+}
+
+/* fig,tables */
+.quarto-float-caption .quarto-float-caption-label,
+.quarto-figure-caption .quarto-figure-caption-label,
+.quarto-table-caption .quarto-table-caption-label {
+  color: #D2A9CE !important;
+}
+
+/* captions of kableExtra tables, which are plain <caption> elements */
+table caption {
+  background-color: #283B40 !important;
+  color: #FADB89 !important;
+}
+
+/* header row of the tables; kableExtra writes a white background into
+   the style attribute of every header cell, which only !important can
+   override */
+table th {
+  background-color: #283B40 !important;
+  color: #F8F8E3 !important;
+}
+
+
+```
+
+
+{{< include ../README.md >}}
+
+# Statistical methods
+
+All analyses were performed in R (v4.4.3) [@Rcomp]. Each outcome was compared between the groups by ANOVA with genotype, surgery, sex and all their interactions (type II sums of squares, 'car' R package [@car]), followed by twelve planned comparisons in each sex ('emmeans' R package [@emmeans]) with Holm correction within that sex: every genotype against HanSD and TGR/TG7371 against TGR, both within sham-operated and within 5/6 NX + ACF animals, and the effect of 5/6 NX + ACF within each genotype. ANG 1-7, ANG II and their ratio were analysed on the log2 scale, and the effects are expressed as ratios of geometric means. Plasma ANG 1-7, plasma and kidney ANG II and the heart weights were fitted by generalized least squares with a separate variance for every group and sex ('nlme' R package [@nlme]). This was done for every outcome whose residual plot showed a marked heterogeneity of variance between the groups or whose model it improved by at least 4 points of the Akaike information criterion.
+
+The heart failure score was assessed only in animals with 5/6 NX + ACF, on day +12 (after 5/6 NX alone) and on day +19 (five days after creation of the aortocaval fistula). Both days were fitted in one model by generalized least squares, with a compound symmetry correlation between the two scores of the same animal and a separate variance for every genotype and day. The genotypes were compared with HanSD on each day, and the rise of the score between the two days was tested in each genotype and sex.
+
+P < 0.05 was considered statistically significant.
+
+# Initiation
+
+Load packages, custom functions and data
+
+```{r}
+setwd(path)
+getwd()
+source('r/950_initiation.R')
+```
+
+# Data
+
+## Variables
+
+The data come from the GraphPad Prism file of the investigator. One row is one animal and one measured variable
+
+| Variable | Description |
+|---|---|
+| `animal_id` | Animal code: group, sex and number within the group |
+| `sex` | `male` or `female` |
+| `genotype` | `han_sd` (reference), `tgr`, `tg7371` or `tgr_tg7371` |
+| `surgery` | `sham` (reference) or `nx_acf` (5/6 renal mass reduction on day 0 and aortocaval fistula on day +14) |
+| `group` | genotype and surgery combined, eight groups per sex |
+| `variable` | measured variable, see below |
+| `value` | measured value |
+
+The measured variables are `sbp` (systolic blood pressure on day +19, mmHg), `plasma_ang17` and `plasma_ang2` (plasma ANG 1-7 and ANG II on day +21, fmol/ml), `plasma_ratio` (their ratio), `kidney_ang17` and `kidney_ang2` (kidney ANG 1-7 and ANG II on day +21, fmol/g), `kidney_ratio` (their ratio), `lvw_tibia` and `rvw_tibia` (left and right ventricle weight per tibia length, mg/mm), `rvw_lvw` (their ratio), `hw_tibia` (whole heart weight per tibia length, mg/mm) and `hf_score_d12` and `hf_score_d19` (heart failure score on day +12 and day +19, 0 to 15)
+
+Animals are not linked between variables: the source file contains no animal identifier and the group sizes differ between variables. Within the plasma and the kidney measurements the animal number does link the values, which is confirmed by the ANG 1-7 to ANG II ratio of every animal being exactly its ANG 1-7 divided by its ANG II, and it links the two days of the heart failure score. No values were imputed
+
+## Overview
+
+Number of animals per group and variable
+
+```{r}
+data_950 |>
+  dplyr::count(variable, sex, group) |>
+  pivot_wider(
+    names_from = c(sex, group),
+    values_from = n
+  ) |>
+  data.frame()
+```
+
+Descriptive statistics of all variables in each group
+
+```{r}
+#| label: tbl-descriptive
+
+data_950 |>
+  dplyr::group_by(
+    variable,
+    sex,
+    group
+  ) |>
+  dplyr::summarise(
+    n = dplyr::n(),
+    mean = mean(value),
+    sd = sd(value),
+    median = median(value),
+    q1 = quantile(value, 0.25),
+    q3 = quantile(value, 0.75),
+    .groups = "drop"
+  ) |>
+  data.frame() |>
+  stats::setNames(
+    c("Variable", "Sex", "Group", "n", "Mean", "SD", "Median", "Q1", "Q3")
+  ) |>
+  kableExtra::kable(
+    caption = paste(
+      "Descriptive statistics of all measured variables. n, number of",
+      "animals; Mean and SD, arithmetic mean and standard deviation;",
+      "Median, Q1 and Q3, median and first and third quartiles. Units",
+      "are given in the Variables section"
+    ),
+    digits = 3
+  ) |>
+  kableExtra::kable_styling() |>
+  kableExtra::scroll_box(height = "400px", fixed_thead = FALSE)
+```
+
+# Systolic blood pressure
+
+Blood pressure measured by the tail-cuff method on day +19
+
+```{r}
+#| label: tbl-sbp-anova
+
+data_sbp <- data_950 |>
+  dplyr::filter(variable == "sbp")
+
+fit_sbp <- lm(
+  value ~ genotype * surgery * sex,
+  data = data_sbp
+)
+
+anova_table(
+  fit_sbp,
+  caption = paste(
+    "ANOVA of systolic blood pressure (mmHg), with genotype, surgery, sex and",
+    "all their interactions. Sum Sq, sum of squares; Df, degrees of freedom;",
+    "F value, F statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-sbp-contrasts
+
+contrast_table(
+  fit_sbp,
+  caption = paste(
+    "Planned comparisons of systolic blood pressure, in males and in females.",
+    "Estimate [95% CI], difference in mmHg with its unadjusted 95% confidence",
+    "interval; P-value (unadj.), P-value of the comparison; P-value (adj.),",
+    "the same P-value after Holm correction for the twelve comparisons of",
+    "that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of systolic blood pressure: residuals against
+#|   fitted values (A; points should be spread evenly around zero with a
+#|   similar spread in all groups) and normal QQ plot of the residuals (B;
+#|   points should lie close to the line); the residuals are in mmHg
+
+plot_diagnostics(fit_sbp)
+```
+
+$\Rightarrow$ The spread of the residuals is similar in all groups; they deviate mildly from the normal distribution (Shapiro-Wilk P = 0.017), which the large and almost equal groups make unproblematic
+
+The figure shows the individual animals
+
+```{r, fig.height=4.6, fig.width=7.5}
+#| label: fig-sbp
+#| fig-cap: >-
+#|   Systolic blood pressure on day +19 in male (A) and female (B) HanSD rats,
+#|   Ren-2 transgenic rats (TGR), rats expressing the
+#|   angiotensin-(1-7)-producing fusion protein (TG7371) and TGR/TG7371 rats,
+#|   after sham operation or after 5/6 renal mass reduction followed by
+#|   aortocaval fistula (5/6 NX + ACF). Each point is one animal (n = 10 per
+#|   group); the genotype is given on the x axis and the surgery by the two
+#|   panels; unfilled boxes show median and interquartile range and whiskers
+#|   extend to the most extreme values within 1.5 times the interquartile
+#|   range. Symbols mark the planned comparisons with a Holm-adjusted P < 0.05:
+#|   ✱ against HanSD rats of the same surgery, # TGR/TG7371 against TGR of the
+#|   same surgery, @ against the sham-operated animals of the same genotype
+
+symbols_sbp <- group_symbols(fit_sbp)
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_sbp |> dplyr::filter(sex == "male"),
+    y_label = "Systolic blood pressure\n(mmHg)",
+    colors = group_colors,
+    symbols = symbols_sbp |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_sbp |> dplyr::filter(sex == "female"),
+    y_label = "Systolic blood pressure\n(mmHg)",
+    colors = group_colors,
+    symbols = symbols_sbp |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B"),
+  ncol = 2,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x01", width = 7.5, height = 4.6)
+```
+
+# Plasma renin-angiotensin system
+
+## Plasma ANG 1-7
+
+Concentration on day +21, analysed on the log2 scale
+
+```{r}
+#| label: tbl-plasma-ang17-anova
+
+data_plasma_ang17 <- data_950 |>
+  dplyr::filter(variable == "plasma_ang17")
+
+fit_plasma_ang17 <- gls(
+  log2(value) ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_plasma_ang17
+)
+
+anova_table(
+  fit_plasma_ang17,
+  caption = paste(
+    "ANOVA of log2 plasma ANG 1-7, with genotype, surgery, sex and all their",
+    "interactions and with a separate variance for every group and sex. Df,",
+    "degrees of freedom; Chi-square, Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-plasma-ang17-contrasts
+
+contrast_table(
+  fit_plasma_ang17,
+  caption = paste(
+    "Planned comparisons of plasma ANG 1-7, in males and in females. Ratio",
+    "[95% CI], ratio of geometric means (e.g. 1.5 = 50% higher) with its",
+    "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of log2 plasma ANG 1-7: standardized
+#|   residuals against fitted values (A; points should be spread evenly
+#|   around zero with a similar spread in all groups) and normal QQ plot
+#|   of the standardized residuals (B; points should lie close to the
+#|   line); each residual is divided by the standard deviation estimated
+#|   for its group
+
+plot_diagnostics(fit_plasma_ang17)
+```
+
+$\Rightarrow$ With a separate variance for every group the spread is even across fitted values; the residuals still deviate from the normal distribution (Shapiro-Wilk P < 0.001), which ten animals in every group make tolerable
+
+## Plasma ANG II
+
+Concentration on day +21, analysed on the log2 scale
+
+```{r}
+#| label: tbl-plasma-ang2-anova
+
+data_plasma_ang2 <- data_950 |>
+  dplyr::filter(variable == "plasma_ang2")
+
+fit_plasma_ang2 <- gls(
+  log2(value) ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_plasma_ang2
+)
+
+anova_table(
+  fit_plasma_ang2,
+  caption = paste(
+    "ANOVA of log2 plasma ANG II, with genotype, surgery, sex and all their",
+    "interactions and with a separate variance for every group and sex. Df,",
+    "degrees of freedom; Chi-square, Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-plasma-ang2-contrasts
+
+contrast_table(
+  fit_plasma_ang2,
+  caption = paste(
+    "Planned comparisons of plasma ANG II, in males and in females. Ratio",
+    "[95% CI], ratio of geometric means (e.g. 1.5 = 50% higher) with its",
+    "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of log2 plasma ANG II: standardized residuals
+#|   against fitted values (A; points should be spread evenly around zero
+#|   with a similar spread in all groups) and normal QQ plot of the
+#|   standardized residuals (B; points should lie close to the line); each
+#|   residual is divided by the standard deviation estimated for its group
+
+plot_diagnostics(fit_plasma_ang2)
+```
+
+$\Rightarrow$ With a separate variance for every group and sex the spread is even across fitted values; the residuals still deviate from the normal distribution (Shapiro-Wilk P = 0.010)
+
+## Plasma ANG 1-7 to ANG II ratio
+
+The balance between the alternative and the classical arm of the RAS in the circulation, analysed on the log2 scale
+
+```{r}
+#| label: tbl-plasma-ratio-anova
+
+data_plasma_ratio <- data_950 |>
+  dplyr::filter(variable == "plasma_ratio")
+
+fit_plasma_ratio <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_plasma_ratio
+)
+
+anova_table(
+  fit_plasma_ratio,
+  caption = paste(
+    "ANOVA of the log2 plasma ANG 1-7 to ANG II ratio, with genotype,",
+    "surgery, sex and all their interactions. Sum Sq, sum of squares; Df,",
+    "degrees of freedom; F value, F statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-plasma-ratio-contrasts
+
+contrast_table(
+  fit_plasma_ratio,
+  caption = paste(
+    "Planned comparisons of the plasma ANG 1-7 to ANG II ratio, in males and",
+    "in females. Ratio [95% CI], ratio of geometric means (e.g. 1.5 = 50%",
+    "higher) with its unadjusted 95% confidence interval; P-value (unadj.),",
+    "P-value of the comparison; P-value (adj.), the same P-value after Holm",
+    "correction for the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of the log2 plasma ANG 1-7 to ANG II ratio:
+#|   residuals against fitted values (A; points should be spread evenly
+#|   around zero with a similar spread in all groups) and normal QQ plot of
+#|   the residuals (B; points should lie close to the line); the residuals
+#|   are on the log2 scale
+
+plot_diagnostics(fit_plasma_ratio)
+```
+
+$\Rightarrow$ The residuals are close to the normal distribution
+
+## Figures
+
+Plasma measurements in males
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-plasma-male
+#| fig-cap: >-
+#|   Plasma ANG 1-7 (A), plasma ANG II (B) and the plasma ANG 1-7 to ANG II
+#|   ratio (C) on day +21 in male HanSD rats, Ren-2 transgenic rats (TGR), rats
+#|   expressing the angiotensin-(1-7)-producing fusion protein (TG7371) and
+#|   TGR/TG7371 rats, after sham operation or after 5/6 renal mass reduction
+#|   followed by aortocaval fistula (5/6 NX + ACF). Each point is one animal (n
+#|   = 10 per group); the genotype is given on the x axis and the surgery by
+#|   the two panels; unfilled boxes show median and interquartile range and
+#|   whiskers extend to the most extreme values within 1.5 times the
+#|   interquartile range. Symbols mark the planned comparisons with a
+#|   Holm-adjusted P < 0.05: ✱ against HanSD rats of the same surgery, #
+#|   TGR/TG7371 against TGR of the same surgery, @ against the sham-operated
+#|   animals of the same genotype. The y-axes use a log2 scale, as in the
+#|   statistical analysis
+
+symbols_plasma_ang17 <- group_symbols(fit_plasma_ang17)
+
+symbols_plasma_ang2 <- group_symbols(fit_plasma_ang2)
+
+symbols_plasma_ratio <- group_symbols(fit_plasma_ratio)
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_plasma_ang17 |> dplyr::filter(sex == "male"),
+    y_label = "Plasma ANG 1-7\n(fmol/ml, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_plasma_ang17 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_plasma_ang2 |> dplyr::filter(sex == "male"),
+    y_label = "Plasma ANG II\n(fmol/ml, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_plasma_ang2 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_plasma_ratio |> dplyr::filter(sex == "male"),
+    y_label = "Plasma ANG 1-7 to ANG II\nratio (log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_plasma_ratio |> dplyr::filter(sex == "male")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x02", width = 9, height = 4.6)
+```
+
+The same measurements with an untransformed y axis
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-plasma-male-raw
+#| fig-cap: >-
+#|   Plasma ANG 1-7 (A), plasma ANG II (B) and their ratio
+#|   (C) on day +21 in male rats, with the measured values (fmol/ml)
+#|   on an untransformed y axis. The animals, the model and the
+#|   symbols are those of @fig-plasma-male, which shows the same measurements
+#|   on the log2 scale of the analysis: ✱ against HanSD rats of the
+#|   same surgery, # TGR/TG7371 against TGR of the same surgery, @
+#|   against the sham-operated animals of the same genotype, each
+#|   with a Holm-adjusted P < 0.05
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_plasma_ang17 |> dplyr::filter(sex == "male"),
+    y_label = "Plasma ANG 1-7 (fmol/ml)",
+    colors = group_colors,
+    symbols = symbols_plasma_ang17 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_plasma_ang2 |> dplyr::filter(sex == "male"),
+    y_label = "Plasma ANG II (fmol/ml)",
+    colors = group_colors,
+    symbols = symbols_plasma_ang2 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_plasma_ratio |> dplyr::filter(sex == "male"),
+    y_label = "Plasma ANG 1-7 to ANG II ratio",
+    colors = group_colors,
+    symbols = symbols_plasma_ratio |> dplyr::filter(sex == "male")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x02_rawdata", width = 9, height = 4.6)
+```
+
+Plasma measurements in females
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-plasma-female
+#| fig-cap: >-
+#|   Plasma ANG 1-7 (A), plasma ANG II (B) and the plasma ANG 1-7 to ANG II
+#|   ratio (C) on day +21 in female HanSD rats, Ren-2 transgenic rats (TGR),
+#|   rats expressing the angiotensin-(1-7)-producing fusion protein (TG7371)
+#|   and TGR/TG7371 rats, after sham operation or after 5/6 renal mass
+#|   reduction followed by aortocaval fistula (5/6 NX + ACF). Each point is one
+#|   animal (n = 10 per group); the genotype is given on the x axis and the
+#|   surgery by the two panels; unfilled boxes show median and interquartile
+#|   range and whiskers extend to the most extreme values within 1.5 times the
+#|   interquartile range. Symbols mark the planned comparisons with a
+#|   Holm-adjusted P < 0.05: ✱ against HanSD rats of the same surgery, #
+#|   TGR/TG7371 against TGR of the same surgery, @ against the sham-operated
+#|   animals of the same genotype. The y-axes use a log2 scale, as in the
+#|   statistical analysis
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_plasma_ang17 |> dplyr::filter(sex == "female"),
+    y_label = "Plasma ANG 1-7\n(fmol/ml, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_plasma_ang17 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_plasma_ang2 |> dplyr::filter(sex == "female"),
+    y_label = "Plasma ANG II\n(fmol/ml, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_plasma_ang2 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_plasma_ratio |> dplyr::filter(sex == "female"),
+    y_label = "Plasma ANG 1-7 to ANG II\nratio (log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_plasma_ratio |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x03", width = 9, height = 4.6)
+```
+
+The same measurements with an untransformed y axis
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-plasma-female-raw
+#| fig-cap: >-
+#|   Plasma ANG 1-7 (A), plasma ANG II (B) and their ratio
+#|   (C) on day +21 in female rats, with the measured values (fmol/ml)
+#|   on an untransformed y axis. The animals, the model and the
+#|   symbols are those of @fig-plasma-female, which shows the same measurements
+#|   on the log2 scale of the analysis: ✱ against HanSD rats of the
+#|   same surgery, # TGR/TG7371 against TGR of the same surgery, @
+#|   against the sham-operated animals of the same genotype, each
+#|   with a Holm-adjusted P < 0.05
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_plasma_ang17 |> dplyr::filter(sex == "female"),
+    y_label = "Plasma ANG 1-7 (fmol/ml)",
+    colors = group_colors,
+    symbols = symbols_plasma_ang17 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_plasma_ang2 |> dplyr::filter(sex == "female"),
+    y_label = "Plasma ANG II (fmol/ml)",
+    colors = group_colors,
+    symbols = symbols_plasma_ang2 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_plasma_ratio |> dplyr::filter(sex == "female"),
+    y_label = "Plasma ANG 1-7 to ANG II ratio",
+    colors = group_colors,
+    symbols = symbols_plasma_ratio |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x03_rawdata", width = 9, height = 4.6)
+```
+
+# Kidney renin-angiotensin system
+
+## Kidney ANG 1-7
+
+Concentration on day +21, analysed on the log2 scale
+
+```{r}
+#| label: tbl-kidney-ang17-anova
+
+data_kidney_ang17 <- data_950 |>
+  dplyr::filter(variable == "kidney_ang17")
+
+fit_kidney_ang17 <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_kidney_ang17
+)
+
+anova_table(
+  fit_kidney_ang17,
+  caption = paste(
+    "ANOVA of log2 kidney ANG 1-7, with genotype, surgery, sex and all their",
+    "interactions. Sum Sq, sum of squares; Df, degrees of freedom; F value, F",
+    "statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-kidney-ang17-contrasts
+
+contrast_table(
+  fit_kidney_ang17,
+  caption = paste(
+    "Planned comparisons of kidney ANG 1-7, in males and in females. Ratio",
+    "[95% CI], ratio of geometric means (e.g. 1.5 = 50% higher) with its",
+    "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of log2 kidney ANG 1-7: residuals against
+#|   fitted values (A; points should be spread evenly around zero with a
+#|   similar spread in all groups) and normal QQ plot of the residuals (B;
+#|   points should lie close to the line); the residuals are on the log2
+#|   scale
+
+plot_diagnostics(fit_kidney_ang17)
+```
+
+$\Rightarrow$ The residuals are close to the normal distribution
+
+## Kidney ANG II
+
+Concentration on day +21, analysed on the log2 scale
+
+```{r}
+#| label: tbl-kidney-ang2-anova
+
+data_kidney_ang2 <- data_950 |>
+  dplyr::filter(variable == "kidney_ang2")
+
+fit_kidney_ang2 <- gls(
+  log2(value) ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_kidney_ang2
+)
+
+anova_table(
+  fit_kidney_ang2,
+  caption = paste(
+    "ANOVA of log2 kidney ANG II, with genotype, surgery, sex and all their",
+    "interactions and with a separate variance for every group and sex. Df,",
+    "degrees of freedom; Chi-square, Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-kidney-ang2-contrasts
+
+contrast_table(
+  fit_kidney_ang2,
+  caption = paste(
+    "Planned comparisons of kidney ANG II, in males and in females. Ratio",
+    "[95% CI], ratio of geometric means (e.g. 1.5 = 50% higher) with its",
+    "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of log2 kidney ANG II: standardized residuals
+#|   against fitted values (A; points should be spread evenly around zero
+#|   with a similar spread in all groups) and normal QQ plot of the
+#|   standardized residuals (B; points should lie close to the line); each
+#|   residual is divided by the standard deviation estimated for its group
+
+plot_diagnostics(fit_kidney_ang2)
+```
+
+$\Rightarrow$ With a separate variance for every group and sex the spread is even across fitted values and the residuals are close to the normal distribution (Shapiro-Wilk P = 0.76)
+
+## Kidney ANG 1-7 to ANG II ratio
+
+The balance between the alternative and the classical arm of the RAS in the kidney, analysed on the log2 scale
+
+```{r}
+#| label: tbl-kidney-ratio-anova
+
+data_kidney_ratio <- data_950 |>
+  dplyr::filter(variable == "kidney_ratio")
+
+fit_kidney_ratio <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_kidney_ratio
+)
+
+anova_table(
+  fit_kidney_ratio,
+  caption = paste(
+    "ANOVA of the log2 kidney ANG 1-7 to ANG II ratio, with genotype,",
+    "surgery, sex and all their interactions. Sum Sq, sum of squares; Df,",
+    "degrees of freedom; F value, F statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-kidney-ratio-contrasts
+
+contrast_table(
+  fit_kidney_ratio,
+  caption = paste(
+    "Planned comparisons of the kidney ANG 1-7 to ANG II ratio, in males and",
+    "in females. Ratio [95% CI], ratio of geometric means (e.g. 1.5 = 50%",
+    "higher) with its unadjusted 95% confidence interval; P-value (unadj.),",
+    "P-value of the comparison; P-value (adj.), the same P-value after Holm",
+    "correction for the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of the log2 kidney ANG 1-7 to ANG II ratio:
+#|   residuals against fitted values (A; points should be spread evenly
+#|   around zero with a similar spread in all groups) and normal QQ plot of
+#|   the residuals (B; points should lie close to the line); the residuals
+#|   are on the log2 scale
+
+plot_diagnostics(fit_kidney_ratio)
+```
+
+$\Rightarrow$ The residuals are close to the normal distribution
+
+## Figures
+
+Kidney measurements in males
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-kidney-male
+#| fig-cap: >-
+#|   Kidney ANG 1-7 (A), kidney ANG II (B) and the kidney ANG 1-7 to ANG II
+#|   ratio (C) on day +21 in male HanSD rats, Ren-2 transgenic rats (TGR), rats
+#|   expressing the angiotensin-(1-7)-producing fusion protein (TG7371) and
+#|   TGR/TG7371 rats, after sham operation or after 5/6 renal mass reduction
+#|   followed by aortocaval fistula (5/6 NX + ACF). Each point is one animal (n
+#|   = 10 per group); the genotype is given on the x axis and the surgery by
+#|   the two panels; unfilled boxes show median and interquartile range and
+#|   whiskers extend to the most extreme values within 1.5 times the
+#|   interquartile range. Symbols mark the planned comparisons with a
+#|   Holm-adjusted P < 0.05: ✱ against HanSD rats of the same surgery, #
+#|   TGR/TG7371 against TGR of the same surgery, @ against the sham-operated
+#|   animals of the same genotype. The y-axes use a log2 scale, as in the
+#|   statistical analysis
+
+symbols_kidney_ang17 <- group_symbols(fit_kidney_ang17)
+
+symbols_kidney_ang2 <- group_symbols(fit_kidney_ang2)
+
+symbols_kidney_ratio <- group_symbols(fit_kidney_ratio)
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_kidney_ang17 |> dplyr::filter(sex == "male"),
+    y_label = "Kidney ANG 1-7\n(fmol/g, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_kidney_ang17 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_kidney_ang2 |> dplyr::filter(sex == "male"),
+    y_label = "Kidney ANG II\n(fmol/g, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_kidney_ang2 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_kidney_ratio |> dplyr::filter(sex == "male"),
+    y_label = "Kidney ANG 1-7 to ANG II\nratio (log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_kidney_ratio |> dplyr::filter(sex == "male")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x04", width = 9, height = 4.6)
+```
+
+The same measurements with an untransformed y axis
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-kidney-male-raw
+#| fig-cap: >-
+#|   Kidney ANG 1-7 (A), kidney ANG II (B) and their ratio
+#|   (C) on day +21 in male rats, with the measured values (fmol/g)
+#|   on an untransformed y axis. The animals, the model and the
+#|   symbols are those of @fig-kidney-male, which shows the same measurements
+#|   on the log2 scale of the analysis: ✱ against HanSD rats of the
+#|   same surgery, # TGR/TG7371 against TGR of the same surgery, @
+#|   against the sham-operated animals of the same genotype, each
+#|   with a Holm-adjusted P < 0.05
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_kidney_ang17 |> dplyr::filter(sex == "male"),
+    y_label = "Kidney ANG 1-7 (fmol/g)",
+    colors = group_colors,
+    symbols = symbols_kidney_ang17 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_kidney_ang2 |> dplyr::filter(sex == "male"),
+    y_label = "Kidney ANG II (fmol/g)",
+    colors = group_colors,
+    symbols = symbols_kidney_ang2 |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_kidney_ratio |> dplyr::filter(sex == "male"),
+    y_label = "Kidney ANG 1-7 to ANG II ratio",
+    colors = group_colors,
+    symbols = symbols_kidney_ratio |> dplyr::filter(sex == "male")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x04_rawdata", width = 9, height = 4.6)
+```
+
+Kidney measurements in females
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-kidney-female
+#| fig-cap: >-
+#|   Kidney ANG 1-7 (A), kidney ANG II (B) and the kidney ANG 1-7 to ANG II
+#|   ratio (C) on day +21 in female HanSD rats, Ren-2 transgenic rats (TGR),
+#|   rats expressing the angiotensin-(1-7)-producing fusion protein (TG7371)
+#|   and TGR/TG7371 rats, after sham operation or after 5/6 renal mass
+#|   reduction followed by aortocaval fistula (5/6 NX + ACF). Each point is one
+#|   animal (n = 10 per group); the genotype is given on the x axis and the
+#|   surgery by the two panels; unfilled boxes show median and interquartile
+#|   range and whiskers extend to the most extreme values within 1.5 times the
+#|   interquartile range. Symbols mark the planned comparisons with a
+#|   Holm-adjusted P < 0.05: ✱ against HanSD rats of the same surgery, #
+#|   TGR/TG7371 against TGR of the same surgery, @ against the sham-operated
+#|   animals of the same genotype. The y-axes use a log2 scale, as in the
+#|   statistical analysis
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_kidney_ang17 |> dplyr::filter(sex == "female"),
+    y_label = "Kidney ANG 1-7\n(fmol/g, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_kidney_ang17 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_kidney_ang2 |> dplyr::filter(sex == "female"),
+    y_label = "Kidney ANG II\n(fmol/g, log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_kidney_ang2 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_kidney_ratio |> dplyr::filter(sex == "female"),
+    y_label = "Kidney ANG 1-7 to ANG II\nratio (log2 scale)",
+    colors = group_colors,
+    log_scale = TRUE,
+    symbols = symbols_kidney_ratio |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x05", width = 9, height = 4.6)
+```
+
+The same measurements with an untransformed y axis
+
+```{r, fig.height=4.6, fig.width=9}
+#| label: fig-kidney-female-raw
+#| fig-cap: >-
+#|   Kidney ANG 1-7 (A), kidney ANG II (B) and their ratio
+#|   (C) on day +21 in female rats, with the measured values (fmol/g)
+#|   on an untransformed y axis. The animals, the model and the
+#|   symbols are those of @fig-kidney-female, which shows the same measurements
+#|   on the log2 scale of the analysis: ✱ against HanSD rats of the
+#|   same surgery, # TGR/TG7371 against TGR of the same surgery, @
+#|   against the sham-operated animals of the same genotype, each
+#|   with a Holm-adjusted P < 0.05
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_kidney_ang17 |> dplyr::filter(sex == "female"),
+    y_label = "Kidney ANG 1-7 (fmol/g)",
+    colors = group_colors,
+    symbols = symbols_kidney_ang17 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_kidney_ang2 |> dplyr::filter(sex == "female"),
+    y_label = "Kidney ANG II (fmol/g)",
+    colors = group_colors,
+    symbols = symbols_kidney_ang2 |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_kidney_ratio |> dplyr::filter(sex == "female"),
+    y_label = "Kidney ANG 1-7 to ANG II ratio",
+    colors = group_colors,
+    symbols = symbols_kidney_ratio |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B", "C"),
+  ncol = 3,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x05_rawdata", width = 9, height = 4.6)
+```
+
+# Cardiac hypertrophy
+
+## Left ventricle weight
+
+Left ventricle weight with septum, normalised to tibia length
+
+```{r}
+#| label: tbl-lvw-anova
+
+data_lvw <- data_950 |>
+  dplyr::filter(variable == "lvw_tibia")
+
+fit_lvw <- gls(
+  value ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_lvw
+)
+
+anova_table(
+  fit_lvw,
+  caption = paste(
+    "ANOVA of left ventricle weight per tibia length (mg/mm), with a separate",
+    "variance for every group and sex. Df, degrees of freedom; Chi-square,",
+    "Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-lvw-contrasts
+
+contrast_table(
+  fit_lvw,
+  caption = paste(
+    "Planned comparisons of left ventricle weight per tibia length, in males",
+    "and in females. Estimate [95% CI], difference in mg/mm with its",
+    "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of left ventricle weight per tibia length:
+#|   standardized residuals against fitted values (A; points should be spread
+#|   evenly around zero with a similar spread in all groups) and normal QQ
+#|   plot of the standardized residuals (B; points should lie close to the
+#|   line); each residual is divided by the standard deviation estimated for
+#|   its group
+
+plot_diagnostics(fit_lvw)
+```
+
+$\Rightarrow$ With a separate variance for every group the standardized residuals are evenly spread and close to the normal distribution
+
+## Right ventricle weight
+
+Right ventricle weight normalised to tibia length
+
+```{r}
+#| label: tbl-rvw-anova
+
+data_rvw <- data_950 |>
+  dplyr::filter(variable == "rvw_tibia")
+
+fit_rvw <- gls(
+  value ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_rvw
+)
+
+anova_table(
+  fit_rvw,
+  caption = paste(
+    "ANOVA of right ventricle weight per tibia length (mg/mm), with a",
+    "separate variance for every group and sex. Df, degrees of freedom;",
+    "Chi-square, Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-rvw-contrasts
+
+contrast_table(
+  fit_rvw,
+  caption = paste(
+    "Planned comparisons of right ventricle weight per tibia length, in males",
+    "and in females. Estimate [95% CI], difference in mg/mm with its",
+    "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of right ventricle weight per tibia length:
+#|   standardized residuals against fitted values (A; points should be spread
+#|   evenly around zero with a similar spread in all groups) and normal QQ
+#|   plot of the standardized residuals (B; points should lie close to the
+#|   line); each residual is divided by the standard deviation estimated for
+#|   its group
+
+plot_diagnostics(fit_rvw)
+```
+
+$\Rightarrow$ With a separate variance for every group the standardized residuals are evenly spread and close to the normal distribution
+
+## Right to left ventricle weight ratio
+
+The ratio of the two ventricle weights
+
+```{r}
+#| label: tbl-rvw-lvw-anova
+
+data_rvw_lvw <- data_950 |>
+  dplyr::filter(variable == "rvw_lvw")
+
+fit_rvw_lvw <- gls(
+  value ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_rvw_lvw
+)
+
+anova_table(
+  fit_rvw_lvw,
+  caption = paste(
+    "ANOVA of the right to left ventricle weight ratio, with a separate",
+    "variance for every group and sex. Df, degrees of freedom; Chi-square,",
+    "Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-rvw-lvw-contrasts
+
+contrast_table(
+  fit_rvw_lvw,
+  caption = paste(
+    "Planned comparisons of the right to left ventricle weight ratio, in",
+    "males and in females. Estimate [95% CI], difference in the ratio with",
+    "its unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+    "comparison; P-value (adj.), the same P-value after Holm correction for",
+    "the twelve comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of the right to left ventricle weight ratio:
+#|   standardized residuals against fitted values (A; points should be spread
+#|   evenly around zero with a similar spread in all groups) and normal QQ
+#|   plot of the standardized residuals (B; points should lie close to the
+#|   line); each residual is divided by the standard deviation estimated for
+#|   its group
+
+plot_diagnostics(fit_rvw_lvw)
+```
+
+$\Rightarrow$ The standardized residuals are evenly spread but deviate mildly from the normal distribution (Shapiro-Wilk P = 0.035)
+
+## Whole heart weight
+
+Whole heart weight normalised to tibia length
+
+```{r}
+#| label: tbl-hw-anova
+
+data_hw <- data_950 |>
+  dplyr::filter(variable == "hw_tibia")
+
+fit_hw <- gls(
+  value ~ genotype * surgery * sex,
+  weights = varIdent(form = ~ 1 | group * sex),
+  data = data_hw
+)
+
+anova_table(
+  fit_hw,
+  caption = paste(
+    "ANOVA of whole heart weight per tibia length (mg/mm), with a separate",
+    "variance for every group and sex. Df, degrees of freedom; Chi-square,",
+    "Wald chi-square statistic"
+  )
+)
+```
+
+The twelve planned comparisons, in males and in females
+
+```{r}
+#| label: tbl-hw-contrasts
+
+contrast_table(
+  fit_hw,
+  caption = paste(
+    "Planned comparisons of whole heart weight per tibia length, in males and",
+    "in females. Estimate [95% CI], difference in mg/mm with its unadjusted",
+    "95% confidence interval; P-value (unadj.), P-value of the comparison;",
+    "P-value (adj.), the same P-value after Holm correction for the twelve",
+    "comparisons of that sex"
+  )
+)
+```
+
+Model diagnostics
+
+```{r, fig.height=3, fig.width=6}
+#| fig-cap: >-
+#|   Diagnostics of the ANOVA of whole heart weight per tibia length:
+#|   standardized residuals against fitted values (A; points should be spread
+#|   evenly around zero with a similar spread in all groups) and normal QQ
+#|   plot of the standardized residuals (B; points should lie close to the
+#|   line); each residual is divided by the standard deviation estimated for
+#|   its group
+
+plot_diagnostics(fit_hw)
+```
+
+$\Rightarrow$ The standardized residuals are evenly spread but deviate from the normal distribution (Shapiro-Wilk P = 0.005)
+
+## Figures
+
+Ventricle weights in males
+
+```{r, fig.height=4.6, fig.width=7.5}
+#| label: fig-ventricles-male
+#| fig-cap: >-
+#|   Left ventricle weight with septum (A) and right ventricle weight (B), both
+#|   normalised to tibia length, in male HanSD rats, Ren-2 transgenic rats
+#|   (TGR), rats expressing the angiotensin-(1-7)-producing fusion protein
+#|   (TG7371) and TGR/TG7371 rats, after sham operation or after 5/6 renal mass
+#|   reduction followed by aortocaval fistula (5/6 NX + ACF). Each point is one
+#|   animal (n = 14 to 19 per group); the genotype is given on the x axis and
+#|   the surgery by the two panels; unfilled boxes show median and
+#|   interquartile range and whiskers extend to the most extreme values within
+#|   1.5 times the interquartile range. Symbols mark the planned comparisons
+#|   with a Holm-adjusted P < 0.05: ✱ against HanSD rats of the same surgery, #
+#|   TGR/TG7371 against TGR of the same surgery, @ against the sham-operated
+#|   animals of the same genotype
+
+symbols_lvw <- group_symbols(fit_lvw)
+
+symbols_rvw <- group_symbols(fit_rvw)
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_lvw |> dplyr::filter(sex == "male"),
+    y_label = "Left ventricle weight\n(mg/mm tibia)",
+    colors = group_colors,
+    symbols = symbols_lvw |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_rvw |> dplyr::filter(sex == "male"),
+    y_label = "Right ventricle weight\n(mg/mm tibia)",
+    colors = group_colors,
+    symbols = symbols_rvw |> dplyr::filter(sex == "male")
+  ),
+  labels = c("A", "B"),
+  ncol = 2,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x06", width = 7.5, height = 4.6)
+```
+
+Ventricle weights in females
+
+```{r, fig.height=4.6, fig.width=7.5}
+#| label: fig-ventricles-female
+#| fig-cap: >-
+#|   Left ventricle weight with septum (A) and right ventricle weight (B), both
+#|   normalised to tibia length, in female HanSD rats, Ren-2 transgenic rats
+#|   (TGR), rats expressing the angiotensin-(1-7)-producing fusion protein
+#|   (TG7371) and TGR/TG7371 rats, after sham operation or after 5/6 renal mass
+#|   reduction followed by aortocaval fistula (5/6 NX + ACF). Each point is one
+#|   animal (n = 13 to 22 per group); the genotype is given on the x axis and
+#|   the surgery by the two panels; unfilled boxes show median and
+#|   interquartile range and whiskers extend to the most extreme values within
+#|   1.5 times the interquartile range. Symbols mark the planned comparisons
+#|   with a Holm-adjusted P < 0.05: ✱ against HanSD rats of the same surgery, #
+#|   TGR/TG7371 against TGR of the same surgery, @ against the sham-operated
+#|   animals of the same genotype
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_lvw |> dplyr::filter(sex == "female"),
+    y_label = "Left ventricle weight\n(mg/mm tibia)",
+    colors = group_colors,
+    symbols = symbols_lvw |> dplyr::filter(sex == "female")
+  ),
+  plot_groups(
+    data_rvw |> dplyr::filter(sex == "female"),
+    y_label = "Right ventricle weight\n(mg/mm tibia)",
+    colors = group_colors,
+    symbols = symbols_rvw |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B"),
+  ncol = 2,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x07", width = 7.5, height = 4.6)
+```
+
+Ratio of the two ventricle weights, in males and in females
+
+```{r, fig.height=4.6, fig.width=7.5}
+#| label: fig-rvw-lvw
+#| fig-cap: >-
+#|   Right ventricle weight divided by left ventricle weight with septum in
+#|   male (A) and female (B) HanSD rats, Ren-2 transgenic rats (TGR), rats
+#|   expressing the angiotensin-(1-7)-producing fusion protein (TG7371) and
+#|   TGR/TG7371 rats, after sham operation or after 5/6 renal mass reduction
+#|   followed by aortocaval fistula (5/6 NX + ACF). Each point is one animal
+#|   (n = 12 to 21 per group); the genotype is given on the x axis and the
+#|   surgery by the two panels; unfilled boxes show median and interquartile
+#|   range and whiskers extend to the most extreme values within 1.5 times
+#|   the interquartile range. A higher ratio means a heavier right ventricle
+#|   relative to the left one, so it can change through either ventricle.
+#|   Symbols mark the planned comparisons with a Holm-adjusted P < 0.05: ✱
+#|   against HanSD rats of the same surgery, # TGR/TG7371 against TGR of the
+#|   same surgery, @ against the sham-operated animals of the same genotype
+
+symbols_rvw_lvw <- group_symbols(fit_rvw_lvw)
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_rvw_lvw |> dplyr::filter(sex == "male"),
+    y_label = "Right to left ventricle\nweight ratio",
+    colors = group_colors,
+    symbols = symbols_rvw_lvw |> dplyr::filter(sex == "male")
+  ),
+  plot_groups(
+    data_rvw_lvw |> dplyr::filter(sex == "female"),
+    y_label = "Right to left ventricle\nweight ratio",
+    colors = group_colors,
+    symbols = symbols_rvw_lvw |> dplyr::filter(sex == "female")
+  ),
+  labels = c("A", "B"),
+  ncol = 2,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x09", width = 7.5, height = 4.6)
+```
+
+# Heart failure score
+
+The score was assessed only in animals with 5/6 NX + ACF, on day +12 (after 5/6 renal mass reduction alone) and on day +19 (five days after creation of the aortocaval fistula). The same animals were scored on both days, so both days are kept in one table together with the identity of the animal.
+
+```{r}
+data_hf <- data_950 |>
+  dplyr::filter(variable %in% c("hf_score_d12", "hf_score_d19")) |>
+  dplyr::mutate(
+    day = factor(
+      dplyr::if_else(variable == "hf_score_d12", "+12", "+19"),
+      levels = c("+12", "+19")
+    )
+  ) |>
+  droplevels() |>
+  data.frame()
+
+data_hf |>
+  dplyr::group_by(
+    sex,
+    genotype,
+    day
+  ) |>
+  dplyr::summarise(
+    n = dplyr::n(),
+    median = median(value),
+    sd = sd(value),
+    .groups = "drop"
+  ) |>
+  data.frame()
+```
+
+## Model
+
+The two scores of one animal are correlated, and the spread of the score grows about tenfold between day +12 and day +19 and differs between the genotypes. The model therefore uses generalized least squares: a compound symmetry correlation links the two scores of the same animal, and a separate variance is estimated for every genotype and day. Sex is kept out of the variance structure, because males and females are similarly variable.
+
+```{r}
+#| label: tbl-hf-anova
+
+fit_hf <- gls(
+  value ~ genotype * sex * day,
+  weights = varIdent(form = ~ 1 | genotype * day),
+  correlation = corCompSymm(form = ~ 1 | animal_id),
+  data = data_hf
+)
+
+anova_table(
+  fit_hf,
+  caption = paste(
+    "ANOVA of the heart failure score, with genotype, sex, day and all",
+    "their interactions, a separate variance for every genotype and day",
+    "and the two scores of one animal treated as correlated. Df, degrees",
+    "of freedom; Chi-square, Wald chi-square statistic"
+  )
+)
+```
+
+## Planned comparisons
+
+The ten planned comparisons in each sex: the three genotypes against HanSD on each day, and the rise of the score between the two days within each genotype
+
+```{r}
+#| label: tbl-hf-contrasts
+
+planned_hf <- list(
+  "TGR vs HanSD, day +12" = c(-1, 1, 0, 0, 0, 0, 0, 0),
+  "TG7371 vs HanSD, day +12" = c(-1, 0, 1, 0, 0, 0, 0, 0),
+  "TGR/TG7371 vs HanSD, day +12" = c(-1, 0, 0, 1, 0, 0, 0, 0),
+  "TGR vs HanSD, day +19" = c(0, 0, 0, 0, -1, 1, 0, 0),
+  "TG7371 vs HanSD, day +19" = c(0, 0, 0, 0, -1, 0, 1, 0),
+  "TGR/TG7371 vs HanSD, day +19" = c(0, 0, 0, 0, -1, 0, 0, 1),
+  "Day +19 vs day +12, HanSD" = c(-1, 0, 0, 0, 1, 0, 0, 0),
+  "Day +19 vs day +12, TGR" = c(0, -1, 0, 0, 0, 1, 0, 0),
+  "Day +19 vs day +12, TG7371" = c(0, 0, -1, 0, 0, 0, 1, 0),
+  "Day +19 vs day +12, TGR/TG7371" = c(0, 0, 0, -1, 0, 0, 0, 1)
+)
+
+contrasts_hf <- contrast(
+  emmeans(fit_hf, ~ genotype * day | sex),
+  method = planned_hf
+)
+
+results_hf <- summary(
+  contrasts_hf,
+  infer = TRUE,
+  adjust = "none"
+) |>
+  data.frame() |>
+  dplyr::mutate(
+    estimate_ci = sprintf(
+      "%.2f [%.2f, %.2f]",
+      round(estimate, 2) + 0, round(lower.CL, 2) + 0, round(upper.CL, 2) + 0
+    ),
+    p.value = format_p(p.value),
+    p_holm = format_p(summary(contrasts_hf, adjust = "holm")$p.value)
+  ) |>
+  dplyr::select(contrast, sex, estimate_ci, p.value, p_holm)
+
+names(results_hf) <- c(
+  "Comparison", "Sex", "Estimate [95% CI]",
+  "P-value (unadj.)", "P-value (adj.)"
+)
+
+results_hf |>
+  kableExtra::kable(
+    caption = paste(
+      "Planned comparisons of the heart failure score, in males and in",
+      "females. Estimate [95% CI], difference in points with its",
+      "unadjusted 95% confidence interval; P-value (unadj.), P-value of the",
+      "comparison; P-value (adj.), the same P-value after Holm correction",
+      "for the ten comparisons of that sex"
+    )
+  ) |>
+  kableExtra::kable_styling()
+```
+
+## Figure
+
+Symbols of the planned comparisons, placed on the group they are calculated for
+
+```{r}
+symbols_hf <- data.frame(
+  contrast = names(planned_hf),
+  genotype = c(
+    "tgr", "tg7371", "tgr_tg7371",
+    "tgr", "tg7371", "tgr_tg7371",
+    "han_sd", "tgr", "tg7371", "tgr_tg7371"
+  ),
+  day = c("+12", "+12", "+12", "+19", "+19", "+19", "+19", "+19", "+19", "+19"),
+  symbol = c(rep("*", 6), rep("@", 4))
+)
+
+symbols_hf <- summary(contrasts_hf, adjust = "holm") |>
+  data.frame() |>
+  dplyr::filter(p.value < 0.05) |>
+  dplyr::left_join(symbols_hf, by = "contrast") |>
+  dplyr::group_by(genotype, day, sex) |>
+  dplyr::summarise(
+    symbol = paste(symbol, collapse = ""),
+    .groups = "drop"
+  ) |>
+  data.frame()
+```
+
+Score on both days, in males and in females
+
+```{r, fig.height=4.6, fig.width=7.5}
+#| label: fig-hf-score
+#| fig-cap: >-
+#|   Heart failure score on day +12 (after 5/6 renal mass reduction alone)
+#|   and on day +19 (five days after creation of the aortocaval fistula) in
+#|   male (A) and female (B) HanSD rats, Ren-2 transgenic rats (TGR), rats
+#|   expressing the angiotensin-(1-7)-producing fusion protein (TG7371) and
+#|   TGR/TG7371 rats, all after 5/6 renal mass reduction and aortocaval
+#|   fistula. The score sums five signs of heart failure, each scored from 0
+#|   to 3. Each point is one animal (n = 15 to 21 per group); the genotype is
+#|   given on the x axis and the day by the two panels; unfilled boxes show
+#|   median and interquartile range and whiskers extend to the most extreme
+#|   values within 1.5 times the interquartile range. Symbols mark the
+#|   planned comparisons with a Holm-adjusted P < 0.05: ✱ against HanSD rats
+#|   on the same day, @ against day +12 of the same genotype. The dashed
+#|   lines mark the thresholds of the score used by the investigators: 3 for
+#|   the diagnosis of heart failure, 5 for the onset of decompensation and 9
+#|   for an imminent threat of death. The y axis uses a square-root scale, so
+#|   that the low scores of day +12 stay readable; the model was fitted on
+#|   the original scale
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_hf |> dplyr::filter(sex == "male"),
+    y_label = "Heart failure score\n(square-root scale)",
+    colors = group_colors,
+    sqrt_scale = TRUE,
+    facet = "day",
+    symbols = symbols_hf |> dplyr::filter(sex == "male")
+  ) +
+    geom_hline(
+      yintercept = c(3, 5, 9),
+      linetype = "dashed",
+      colour = "grey40"
+    ),
+  plot_groups(
+    data_hf |> dplyr::filter(sex == "female"),
+    y_label = "Heart failure score\n(square-root scale)",
+    colors = group_colors,
+    sqrt_scale = TRUE,
+    facet = "day",
+    symbols = symbols_hf |> dplyr::filter(sex == "female")
+  ) +
+    geom_hline(
+      yintercept = c(3, 5, 9),
+      linetype = "dashed",
+      colour = "grey40"
+    ),
+  labels = c("A", "B"),
+  ncol = 2,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x08", width = 7.5, height = 4.6)
+```
+
+The same scores with an untransformed y axis
+
+```{r, fig.height=4.6, fig.width=7.5}
+#| label: fig-hf-score-raw
+#| fig-cap: >-
+#|   Heart failure score on day +12 and on day +19 in male (A) and female
+#|   (B) rats, with the scores on an untransformed y axis. The animals, the
+#|   model and the symbols are those of @fig-hf-score, which shows the same
+#|   scores on a square-root axis: ✱ against HanSD rats on the same day, @
+#|   against day +12 of the same genotype, each with a Holm-adjusted
+#|   P < 0.05. The dashed lines mark the thresholds of the score used by
+#|   the investigators: 3 for the diagnosis of heart failure, 5 for the
+#|   onset of decompensation and 9 for an imminent threat of death
+
+myplot <- ggpubr::ggarrange(
+  plot_groups(
+    data_hf |> dplyr::filter(sex == "male"),
+    y_label = "Heart failure score",
+    colors = group_colors,
+    facet = "day",
+    symbols = symbols_hf |> dplyr::filter(sex == "male")
+  ) +
+    geom_hline(
+      yintercept = c(3, 5, 9),
+      linetype = "dashed",
+      colour = "grey40"
+    ),
+  plot_groups(
+    data_hf |> dplyr::filter(sex == "female"),
+    y_label = "Heart failure score",
+    colors = group_colors,
+    facet = "day",
+    symbols = symbols_hf |> dplyr::filter(sex == "female")
+  ) +
+    geom_hline(
+      yintercept = c(3, 5, 9),
+      linetype = "dashed",
+      colour = "grey40"
+    ),
+  labels = c("A", "B"),
+  ncol = 2,
+  legend = "none"
+)
+
+save_plot(myplot, "fig_x08_rawdata", width = 7.5, height = 4.6)
+```
+
+# Reproducibility
+
+Package versions and settings of the R session that produced this report
+
+```{r}
+sessionInfo()
+```

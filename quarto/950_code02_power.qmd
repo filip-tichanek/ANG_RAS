@@ -1,0 +1,463 @@
+---
+title: "The role of classical and alternative arm of the renin-angiotensin system in chronic kidney disease combined with heart failure: studies employing Ren-2 transgenic hypertensive rats and transgenic rats with ubiquitous expression of angiotensin-(1-7)-producing fusion protein"
+subtitle: "Power analysis"
+format:
+  html:
+    embed-resources: true
+    keep-md: false
+    toc: true
+    toc-expand: 3
+    toc-depth: 4
+    toc-location: left
+    number-sections: true
+    number-depth: 4
+    code-fold: true
+    code-tools: true
+    code-summary: "Open code"
+    grid:
+      body-width: 1000px
+      sidebar-width: 600px
+      margin-width: 100px
+editor: source
+theme: superhero
+highlight-style: dracula
+fontsize: 12 px
+linkcolor: "#ECD300"
+fontcolor: "#F8F8E3"
+backgroundcolor: "#283B40"
+monobackgroundcolor: "#576271"
+code-block-bg: "#515C6A"
+bibliography: ../references.bib
+---
+
+------------------------------------------------------------------------
+
+```{r, echo=FALSE}
+path <- "~/secured_data/GitRepo/ticf/950_LUCE_RAS_alternative_arm"
+knitr::opts_chunk$set(collapse = TRUE)
+knitr::opts_knit$set(root.dir = path)
+```
+
+```{css}
+/*| echo: false */
+
+div.sourceCode {
+  border: 0px solid #89ACD7;
+  border-radius: 10px;
+}
+
+code.sourceCode {
+  font-size: 0.91em;
+  border: none;
+  padding: 10px;
+}
+
+:not(pre) > code {
+  color: #FFEBAC;
+}
+
+.equation {
+  text-align: center;
+  display: block;
+  margin: auto;
+}
+
+body {
+  text-align: justify;
+}
+
+img {
+  outline: 0px solid #FFEBAC;
+  border-radius: 3px;
+}
+
+#TOC a.nav-link.active {
+  background-color: #379887;
+  color: #FFFFFF !important;
+  border-radius: 2px;
+  width: fit-content;
+  padding-right: 6px;
+}
+
+#TOC a.nav-link:hover {
+  color: #FFEB0E !important;
+   font-size: 1.19em;
+}
+
+#TOC a.nav-link {
+  font-size: 1.16em;
+}
+
+#TOC #toc-title {
+  font-size: 1.16em;
+}
+
+
+/* Default text, objects and packages */
+div.sourceCode,
+pre.sourceCode,
+code.sourceCode,
+code.sourceCode span {
+  color: #FFFFFF  !important;
+}
+
+/* Comments and documentation */
+code.sourceCode span.co {
+  color: #8BF56E !important;
+}
+
+code.sourceCode span.do {
+  color: #FFF6FF !important;
+}
+
+/* Operators, keywords and control flow */
+code.sourceCode span.op,
+code.sourceCode span.kw,
+code.sourceCode span.cf,
+code.sourceCode span.pp {
+  color: #FFE83D !important;
+}
+
+/* Integers and constants */
+code.sourceCode span.dv,
+code.sourceCode span.cn {
+  color: #F8FF8B !important;
+}
+
+/* Decimals */
+code.sourceCode span.fl,
+code.sourceCode span.bn {
+  color: #F8FF8B !important;
+}
+
+
+/* section numbering */
+.header-section-number {
+  color: #C6C490 !important;
+}
+
+/* captions */
+figcaption,
+.figure-caption,
+.table-caption,
+.quarto-float-caption,
+.quarto-figure-caption {
+  color: #FADB89 !important;
+}
+
+/* fig,tables */
+.quarto-float-caption .quarto-float-caption-label,
+.quarto-figure-caption .quarto-figure-caption-label,
+.quarto-table-caption .quarto-table-caption-label {
+  color: #D2A9CE !important;
+}
+
+/* captions of kableExtra tables, which are plain <caption> elements */
+table caption {
+  background-color: #283B40 !important;
+  color: #FADB89 !important;
+}
+
+/* header row of the tables; kableExtra writes a white background into
+   the style attribute of every header cell, which only !important can
+   override */
+table th {
+  background-color: #283B40 !important;
+  color: #F8F8E3 !important;
+}
+
+
+```
+
+
+{{< include ../README.md >}}
+
+# Statistical methods
+
+All analyses were performed in R (v4.4.3) [@Rcomp]. For every outcome we calculated the smallest difference between two groups that the study could detect with 80% and with 90% power (two-sided t test), from the size of the smaller group and the residual standard deviation of its model (for plasma ANG 1-7 and the heart weights, an average over the groups). The detectable difference is reported at a significance level of 0.05 and at 0.004, the strictest level the Holm correction of the twelve planned comparisons can impose, and for the outcomes analysed on the log2 scale as a ratio of geometric means. Observed (post hoc) power was not calculated, as it carries no information beyond the P-value.
+
+# Initiation
+
+Load packages, custom functions and data
+
+```{r}
+setwd(path)
+getwd()
+source('r/950_initiation.R')
+```
+
+# Residual variability
+
+The main analysis of each outcome, used here only for its residual standard deviation and its number of animals per group
+
+```{r}
+fit_sbp <- lm(
+  value ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "sbp")
+)
+
+fit_plasma_ang17 <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "plasma_ang17")
+)
+
+fit_plasma_ang2 <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "plasma_ang2")
+)
+
+fit_kidney_ang17 <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "kidney_ang17")
+)
+
+fit_kidney_ang2 <- lm(
+  log2(value) ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "kidney_ang2")
+)
+
+fit_lvw <- lm(
+  value ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "lvw_tibia")
+)
+
+fit_rvw <- lm(
+  value ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "rvw_tibia")
+)
+
+fit_hw <- lm(
+  value ~ genotype * surgery * sex,
+  data = data_950 |> dplyr::filter(variable == "hw_tibia")
+)
+```
+
+The smallest group of each outcome, which determines its power
+
+```{r}
+data_950 |>
+  dplyr::group_by(variable) |>
+  dplyr::count(sex, group) |>
+  dplyr::summarise(
+    n_smallest_group = min(n),
+    n_largest_group = max(n),
+    .groups = "drop"
+  ) |>
+  data.frame()
+```
+
+# Detectable differences
+
+Function that returns the smallest difference between two groups that the study could detect with a given power
+
+```{r}
+#' Smallest detectable difference between two groups
+#'
+#' @param residual_sd residual standard deviation of the main analysis
+#' @param n number of animals per group
+#' @param power required power
+#' @param alpha significance level
+#' @return difference in the units of the analysed outcome
+detectable_difference <- function(residual_sd, n, power, alpha) {
+  power.t.test(
+    n = n,
+    sd = residual_sd,
+    power = power,
+    sig.level = alpha
+  )$delta
+}
+```
+
+Detectable differences for all outcomes, on the scale on which each outcome was analysed
+
+```{r}
+#| label: tbl-detectable
+
+power_table <- data.frame(
+  outcome = c(
+    "Systolic blood pressure (mmHg)",
+    "Plasma ANG 1-7 (log2)",
+    "Plasma ANG II (log2)",
+    "Kidney ANG 1-7 (log2)",
+    "Kidney ANG II (log2)",
+    "Left ventricle weight (mg/mm)",
+    "Right ventricle weight (mg/mm)",
+    "Whole heart weight (mg/mm)"
+  ),
+  n_per_group = c(10, 10, 10, 10, 10, 13, 13, 14),
+  residual_sd = c(
+    sigma(fit_sbp),
+    sigma(fit_plasma_ang17),
+    sigma(fit_plasma_ang2),
+    sigma(fit_kidney_ang17),
+    sigma(fit_kidney_ang2),
+    sigma(fit_lvw),
+    sigma(fit_rvw),
+    sigma(fit_hw)
+  )
+) |>
+  dplyr::mutate(
+    difference_80 = purrr::map2_dbl(
+      residual_sd,
+      n_per_group,
+      ~ detectable_difference(.x, .y, power = 0.80, alpha = 0.05)
+    ),
+    difference_90 = purrr::map2_dbl(
+      residual_sd,
+      n_per_group,
+      ~ detectable_difference(.x, .y, power = 0.90, alpha = 0.05)
+    ),
+    difference_80_holm = purrr::map2_dbl(
+      residual_sd,
+      n_per_group,
+      ~ detectable_difference(.x, .y, power = 0.80, alpha = 0.004)
+    )
+  )
+
+power_table |>
+  kableExtra::kable(
+    caption = paste(
+      "Smallest difference between two groups that the study could",
+      "detect. n_per_group, number of animals in the smaller of the",
+      "two compared groups; residual_sd, residual standard deviation",
+      "of the main analysis; difference_80 and difference_90, the",
+      "difference detectable with 80% and with 90% power at a",
+      "significance level of 0.05; difference_80_holm, the difference",
+      "detectable with 80% power at a significance level of 0.004, the",
+      "strictest level imposed by the Holm correction of the twelve",
+      "planned comparisons. Outcomes marked log2 were analysed on the",
+      "log2 scale"
+    ),
+    digits = 3
+  ) |>
+  kableExtra::kable_styling()
+```
+
+For the outcomes analysed on the log2 scale, the same differences expressed as ratios of geometric means
+
+```{r}
+#| label: tbl-detectable-ratios
+
+power_table |>
+  dplyr::filter(str_detect(outcome, "log2")) |>
+  dplyr::mutate(
+    ratio_80 = 2^difference_80,
+    ratio_90 = 2^difference_90,
+    ratio_80_holm = 2^difference_80_holm
+  ) |>
+  dplyr::select(
+    outcome,
+    n_per_group,
+    ratio_80,
+    ratio_90,
+    ratio_80_holm
+  ) |>
+  kableExtra::kable(
+    caption = paste(
+      "Smallest difference between two groups that the study could",
+      "detect for the concentrations of ANG 1-7 and ANG II, expressed",
+      "as a ratio of geometric means (1.5 means 50% higher).",
+      "n_per_group, number of animals per group; ratio_80 and",
+      "ratio_90, the ratio detectable with 80% and with 90% power at a",
+      "significance level of 0.05; ratio_80_holm, the ratio detectable",
+      "with 80% power at a significance level of 0.004"
+    ),
+    digits = 2
+  ) |>
+  kableExtra::kable_styling()
+```
+
+# Power for differences of a given size
+
+How the power of a single comparison grows with the size of the difference, for systolic blood pressure with ten animals per group
+
+```{r}
+#| label: tbl-power-sbp
+
+data.frame(difference_mmhg = c(5, 10, 15, 20, 25)) |>
+  dplyr::mutate(
+    power_05 = purrr::map_dbl(
+      difference_mmhg,
+      ~ power.t.test(
+        n = 10,
+        delta = .x,
+        sd = sigma(fit_sbp),
+        sig.level = 0.05
+      )$power
+    ),
+    power_004 = purrr::map_dbl(
+      difference_mmhg,
+      ~ power.t.test(
+        n = 10,
+        delta = .x,
+        sd = sigma(fit_sbp),
+        sig.level = 0.004
+      )$power
+    )
+  ) |>
+  kableExtra::kable(
+    caption = paste(
+      "Power to detect a difference in systolic blood pressure between",
+      "two groups of ten animals. difference_mmhg, true difference;",
+      "power_05 and power_004, power at a significance level of 0.05",
+      "and of 0.004"
+    ),
+    digits = 2
+  ) |>
+  kableExtra::kable_styling()
+```
+
+# Differences between males and females
+
+A comparison between males and females is a difference of two differences, so its standard error is larger by a factor of the square root of two. The study can therefore detect a difference between the sexes only if it is about 1.4 times larger than the difference the study can detect within one sex
+
+```{r}
+#| label: tbl-detectable-sex
+
+power_table |>
+  dplyr::mutate(
+    difference_80_within_sex = purrr::map2_dbl(
+      residual_sd,
+      n_per_group,
+      ~ detectable_difference(.x, .y, power = 0.80, alpha = 0.05)
+    ),
+    difference_80_between_sexes = sqrt(2) * difference_80_within_sex
+  ) |>
+  dplyr::select(
+    outcome,
+    n_per_group,
+    difference_80_within_sex,
+    difference_80_between_sexes
+  ) |>
+  kableExtra::kable(
+    caption = paste(
+      "Smallest difference detectable with 80% power at a significance",
+      "level of 0.05 within one sex and between males and females.",
+      "n_per_group, number of animals per group and sex;",
+      "difference_80_within_sex, difference between two groups of the",
+      "same sex; difference_80_between_sexes, difference between the",
+      "effect in males and the effect in females. Outcomes marked log2",
+      "are on the log2 scale"
+    ),
+    digits = 3
+  ) |>
+  kableExtra::kable_styling()
+```
+
+# Interpretation
+
+$\Rightarrow$ With ten animals per group and sex, the study could detect a difference of about 7 mmHg in systolic blood pressure with 80% power, and about 10 mmHg under the strictest significance level imposed by the Holm correction. A difference of 10 mmHg was detected with a probability of 98% at a significance level of 0.05 and of 79% at 0.004
+
+$\Rightarrow$ For the concentrations of ANG 1-7 and ANG II the study could detect differences of about 20% to 55% between two groups of one sex. The differences the study found are several-fold, so they are far larger than the smallest detectable ones
+
+$\Rightarrow$ For the ventricle weights, measured in 13 to 22 animals per group and sex, the detectable difference is about 2 mg/mm for the left ventricle, which is smaller than the differences between the genotypes
+
+$\Rightarrow$ A difference between males and females has to be about 1.4 times larger than a difference within one sex to be detected with the same probability. The comparison of the sexes is therefore the least sensitive part of the study, and the absence of a significant difference between males and females is not evidence that the response is identical in both sexes
+
+# Reproducibility
+
+Package versions and settings of the R session that produced this report
+
+```{r}
+sessionInfo()
+```
